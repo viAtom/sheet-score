@@ -16,7 +16,7 @@ python download_model.py                 # fetch the model (~1.39 GB, one time)
 python server.py                         # http://127.0.0.1:8765
 ```
 
-PyTorch from PyPI is CPU-only on Windows/Linux. For GPU transcription (a few seconds per song instead of several minutes), install the CUDA wheel first, e.g. `pip install torch --index-url https://download.pytorch.org/whl/cu128`, then `pip install -r requirements.txt`. Without CUDA the worker falls back to CPU automatically (`SHEETSAGE_DEVICE=cuda|cpu` forces one).
+PyTorch from PyPI is CPU-only on Windows/Linux. For GPU transcription (a few seconds per song instead of several minutes), install the CUDA wheel first, e.g. `pip install torch --index-url https://download.pytorch.org/whl/cu128`, then `pip install -r requirements.txt`. The worker picks CUDA, then Apple MPS, then CPU automatically (`SHEETSAGE_DEVICE=cuda|mps|cpu` forces one).
 
 `server.py` starts the transcription worker (`sheetsage_server.py`) automatically on first use. The worker downloads the model on first start if `models/sheetsage2_bf16.safetensors` is missing (set `SHEETSAGE_AUTO_DOWNLOAD=0` to disable). The badge in the top-right shows **Backend ready** once the model is loaded (first load takes a few seconds on GPU, ~35 s on CPU).
 
@@ -53,5 +53,5 @@ Only transcribe music you have the full credits/rights for (your own music, full
 
 - Weights: `models/sheetsage2_bf16.safetensors` (1,386,868,122 bytes, sha256 `5fd960ce…b6adc5`) from `Comfy-Org/YuE2` on Hugging Face — the merged BF16 conversion of `m-a-p/SheetSage2` + `m-a-p/MERT-v2-FullSong`.
 - License: SheetSage2 is CC BY-NC 4.0 (non-commercial). Using the model's output is also subject to the rights of the music you feed it — see the disclaimer at the top.
-- Environment overrides: `PORT`, `HOST`, `SHEETSAGE_URL` (worker URL, default `http://127.0.0.1:8766`), `SHEETSAGE_AUTOSTART`, `SHEETSAGE_PYTHON`, `SHEETSAGE_MODEL`, `SHEETSAGE_DEVICE` (`cuda`/`cpu`), `SHEETSAGE_AUTO_DOWNLOAD`, `YTDLP`, `FFMPEG`.
+- Environment overrides: `PORT`, `HOST`, `SHEETSAGE_URL` (worker URL, default `http://127.0.0.1:8766`), `SHEETSAGE_AUTOSTART`, `SHEETSAGE_PYTHON`, `SHEETSAGE_MODEL`, `SHEETSAGE_DEVICE` (`cuda`/`mps`/`cpu`), `SHEETSAGE_AUTO_DOWNLOAD`, `YTDLP`, `FFMPEG`.
 - Without `yt-dlp` installed, YouTube requests fail with an explicit message; uploaded files still work.

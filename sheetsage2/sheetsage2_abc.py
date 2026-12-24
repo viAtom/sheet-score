@@ -421,9 +421,11 @@ def _fill_intervals(rows, subbeat_times, *, default, dtype):
         if start_t == end_t == len(result) - 1:
             continue
         if end_t <= start_t:
-            raise AbcRebuildError(
-                f"Interval {start:.6f}-{end:.6f} ({value}) is shorter than the ABC subbeat grid"
-            )
+            # Too short for one subbeat: fold into the previous row so the value
+            # still covers the tail cell instead of aborting the whole score.
+            if start_t > 0:
+                result[start_t] = result[start_t - 1]
+            continue
         result[start_t:end_t] = value
     if len(result) > 1:
         result[-1] = result[-2]
@@ -448,14 +450,9 @@ def _notes_to_arr(notes, subbeat_times, voice_id):
         if start_t == end_t == len(result) - 1:
             continue
         if end_t <= start_t:
-            raise MelodyVoiceError(
-                f"{voice_id}: note pitch={note[2]} at {note[0]:.6f}-{note[1]:.6f} "
-                "cannot be represented on the decoded subbeat grid"
-            )
+            continue  # too short for the decoded grid
         if np.any(result[start_t:end_t] != 0):
-            raise MelodyVoiceError(
-                f"{voice_id}: overlapping quantized melody notes at subbeats {start_t}:{end_t}"
-            )
+            continue  # another note already holds these subbeats
         sustain = note[2] * 2 + 2
         result[start_t:end_t] = sustain
         result[start_t] = sustain + 1

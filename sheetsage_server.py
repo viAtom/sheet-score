@@ -31,7 +31,7 @@ if str(ROOT) not in sys.path:
 HOST = os.environ.get("SHEETSAGE_HOST", "127.0.0.1")
 PORT = int(os.environ.get("SHEETSAGE_PORT", "8766"))
 MODEL_PATH = Path(os.environ.get("SHEETSAGE_MODEL", str(ROOT / "models" / "sheetsage2_bf16.safetensors")))
-DEVICE = os.environ.get("SHEETSAGE_DEVICE", "").strip()  # "", "cuda", "cpu"
+DEVICE = os.environ.get("SHEETSAGE_DEVICE", "").strip()  # "", "cuda", "mps", "cpu"
 AUTO_DOWNLOAD = os.environ.get("SHEETSAGE_AUTO_DOWNLOAD", "1") != "0"
 
 _lock = threading.Lock()
@@ -130,7 +130,7 @@ def _load_model():
         import torch
         from sheetsage2.model import SheetSage2Model
 
-        device = DEVICE or ("cuda" if torch.cuda.is_available() else "cpu")
+        device = DEVICE or ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
         model = SheetSage2Model.from_file(str(MODEL_PATH), device=device)
         _state["model"] = model
         return model
