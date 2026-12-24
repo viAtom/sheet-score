@@ -1,0 +1,10 @@
+# Transcription worker dependencies (sheetsage_server.py)
+torch>=2.1
+safetensors>=0.4
+soundfile>=0.12
+numpy>=1.24
+
+# YouTube links (server.py). yt-dlp[default] bundles the EJS challenge solver;
+# imageio-ffmpeg ships an ffmpeg binary (audio -> MP3 conversion).
+yt-dlp[default]>=2025.1.1
+imageio-ffmpeg>=0.5

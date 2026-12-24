@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.verify/
+.probe/
+models/*.safetensors
+models/*.part
+data/uploads/
+data/cache/

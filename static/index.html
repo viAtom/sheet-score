@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Score — audio to sheet music</title>
+<link rel="stylesheet" href="/static/style.css?v=16">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">♪</span>
+    <div>
+      <h1>Sheet Score</h1>
+      <p class="sub">Audio or YouTube → sheet music you can play</p>
+    </div>
+  </div>
+  <div id="health" class="health" title="Backend status">checking…</div>
+</header>
+
+<main>
+  <section class="panel input-panel" id="inputPanel">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="upload" role="tab">Upload audio</button>
+      <button class="tab" data-tab="youtube" role="tab">YouTube URL</button>
+    </div>
+
+    <div class="tab-body" id="tab-upload">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.opus,.aac">
+        <div class="drop-icon">⇪</div>
+        <div class="drop-text"><strong>Drop an audio file</strong> or click to choose</div>
+        <div class="drop-hint">MP3, WAV, FLAC, M4A, OGG — max 200 MB</div>
+        <div class="drop-file" id="fileName"></div>
+      </label>
+      <button class="primary" id="uploadBtn" disabled>Make the score</button>
+    </div>
+
+    <div class="tab-body hidden" id="tab-youtube">
+      <label class="field">
+        <span>YouTube URL</span>
+        <input type="url" id="ytUrl" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false">
+      </label>
+      <button class="primary" id="ytBtn">Extract audio &amp; make the score</button>
+      <p class="hint">The audio is downloaded locally, then turned into a score.</p>
+    </div>
+
+    <div class="status hidden" id="status">
+      <div class="spinner"></div>
+      <div>
+        <div class="status-main" id="statusMain">Working…</div>
+        <div class="status-detail" id="statusDetail"></div>
+      </div>
+    </div>
+    <div class="error hidden" id="error"></div>
+  </section>
+
+  <section class="panel result-panel hidden" id="resultPanel">
+    <div class="result-head">
+      <div>
+        <h2 id="scoreTitle">Score</h2>
+        <div class="meta" id="scoreMeta"></div>
+      </div>
+      <div class="actions">
+        <button id="downloadAbc" class="ghost" title="Download the ABC source">Download .abc</button>
+        <button id="newBtn" class="ghost">New</button>
+      </div>
+    </div>
+
+    <div class="player-bar">
+      <button id="playBtn" class="play" title="Play / pause">
+        <span class="ico-play">▶</span><span class="ico-pause">❚❚</span>
+      </button>
+      <button id="stopBtn" class="stop" title="Stop">■</button>
+      <div class="progress-wrap">
+        <input type="range" id="progress" min="0" max="1000" value="0" step="1" aria-label="Playback position">
+        <div class="time"><span id="curTime">0:00</span> / <span id="totalTime">0:00</span></div>
+      </div>
+      <div class="volume-wrap">
+        <span title="Volume">🔊</span>
+        <input type="range" id="volume" min="0" max="100" value="80" aria-label="Volume">
+      </div>
+    </div>
+
+    <div class="tools">
+      <div class="tool">
+        <span>Transpose</span>
+        <div class="stepper" title="Transpose the score in semitones (melody, chords and playback)">
+          <button type="button" id="transposeDown" aria-label="Transpose down one semitone">−</button>
+          <input type="number" id="transposeVal" min="-12" max="12" step="1" value="0" aria-label="Transpose in semitones">
+          <button type="button" id="transposeUp" aria-label="Transpose up one semitone">+</button>
+        </div>
+        <span class="semis">semitone(s)</span>
+      </div>
+      <span class="hint">Applies to the whole score — notation, chord symbols and playback.</span>
+    </div>
+
+    <div class="tracks" id="tracks"></div>
+
+    <div class="score-wrap">
+      <div id="score" class="score"></div>
+      <div id="scoreLoading" class="score-loading hidden">Loading instrument samples…</div>
+    </div>
+
+    <details class="abc-details">
+      <summary>ABC source</summary>
+      <pre id="abcSource"></pre>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <span>Everything runs locally · playback samples: FluidR3_GM (CC BY 3.0, Frank Wen)</span>
+</footer>
+
+<script src="/static/vendor/abcjs-basic-min.js"></script>
+<script src="/static/app.js?v=16"></script>
+</body>
+</html>
