@@ -2,6 +2,12 @@
 
 Turn an audio file or a YouTube link into a playable sheet-music score. Everything runs locally: the audio is transcribed to ABC notation by [SheetSage2](https://huggingface.co/m-a-p/SheetSage2) (run directly in Python), rendered in the browser with abcjs, and played back with per-line instruments and a moving highlight.
 
+> ## ⚠️ Disclaimer — only use music you have the rights to
+>
+> **Do not use this tool on a song unless you hold the full credits/rights for it** — for example music you composed or own, music you have a complete licence for, or music in the public domain.
+>
+> Uploading a file or pasting a YouTube link does not give you any rights to the underlying composition, lyrics, recording, or arrangement. Producing a score from a copyrighted song you do not have the rights to is not authorised by this project, and you are solely responsible for how you use the output. The authors provide this software as-is, without warranty, and accept no liability for misuse.
+
 ## Quick start
 
 ```sh
@@ -27,6 +33,10 @@ The transcription worker needs a Python with PyTorch. `server.py` uses the inter
 - Download the `.abc` source.
 - Results are cached in `data/cache/` — re-uploading the same file or the same YouTube video returns instantly (`from cache`). Delete a JSON file there to force re-transcription.
 
+## Disclaimer
+
+Only transcribe music you have the full credits/rights for (your own music, fully licensed music, or public domain). A score generated from a copyrighted recording you don't own or license is not covered by any permission from this project. See the disclaimer at the top.
+
 ## Files
 
 - `server.py` — stdlib HTTP server and UI host; proxies transcription to the worker, handles uploads, YouTube extraction (yt-dlp), the cache, and `/api/health`.
@@ -42,6 +52,6 @@ The transcription worker needs a Python with PyTorch. `server.py` uses the inter
 ## Model
 
 - Weights: `models/sheetsage2_bf16.safetensors` (1,386,868,122 bytes, sha256 `5fd960ce…b6adc5`) from `Comfy-Org/YuE2` on Hugging Face — the merged BF16 conversion of `m-a-p/SheetSage2` + `m-a-p/MERT-v2-FullSong`.
-- License: SheetSage2 is CC BY-NC 4.0 (non-commercial).
+- License: SheetSage2 is CC BY-NC 4.0 (non-commercial). Using the model's output is also subject to the rights of the music you feed it — see the disclaimer at the top.
 - Environment overrides: `PORT`, `HOST`, `SHEETSAGE_URL` (worker URL, default `http://127.0.0.1:8766`), `SHEETSAGE_AUTOSTART`, `SHEETSAGE_PYTHON`, `SHEETSAGE_MODEL`, `SHEETSAGE_DEVICE` (`cuda`/`cpu`), `SHEETSAGE_AUTO_DOWNLOAD`, `YTDLP`, `FFMPEG`.
 - Without `yt-dlp` installed, YouTube requests fail with an explicit message; uploaded files still work.
